@@ -1,0 +1,15 @@
+<view class="wrap">
+  <view wx:if="{{!token}}">
+    <view class="title">工人登录</view><input placeholder="工号" bindinput="username"/><input password placeholder="密码" bindinput="password"/><button type="primary" bindtap="login">登录</button>
+  </view>
+  <view wx:else>
+    <view class="title">车间扫码报工</view><text>当前工人：{{workerId}}</text>
+    <view wx:if="{{summary}}" class="card"><view>今日良品 {{summary.todayGoodQty}} · 不良 {{summary.todayDefectQty}} · 计件工资 {{summary.todayWage}}</view><view>本月良品 {{summary.monthGoodQty}} · 不良 {{summary.monthDefectQty}} · 计件工资 {{summary.monthWage}}</view></view>
+    <button bindtap="scan">扫描生产单条码</button><view wx:if="{{orderNo}}" class="card">生产单：{{orderNo}} / {{styleNo}} / {{skuCode}}</view>
+    <picker range="{{operations}}" range-key="name" value="{{operationIndex}}" bindchange="operation"><view class="picker">工序：{{operations[operationIndex].name || '请选择工序'}}</view></picker>
+    <input type="number" placeholder="良品数量" bindinput="good"/><input type="number" placeholder="不良数量" bindinput="defect"/><input type="number" placeholder="返工数量" bindinput="rework"/>
+    <button type="primary" bindtap="submit">提交待审核报工</button><view class="card"><button size="mini" bindtap="loadFactorySummary">老板移动看板：刷新</button><view wx:if="{{factorySummary}}"><text>今日良品 {{factorySummary.todayProduction.goodQty}} · 不良 {{factorySummary.todayProduction.defectQty}} · 不良率 {{factorySummary.todayProduction.defectRate}}%</text><text>在制 {{factorySummary.wipQty}} · 成品库存 {{factorySummary.finishedQty}} · 待发货 {{factorySummary.pendingShipQty}}</text><text>逾期订单 {{factorySummary.overdueOrders}} · 缺料工单 {{factorySummary.materialShortageOrders}}</text></view></view>
+    <view class="card"><button size="mini" bindtap="loadPending">组长：刷新待审核</button><view wx:for="{{pendingReports}}" wx:key="id" class="report-row"><text>{{item.reportNo}} · 工序{{item.operationId}} · 良品{{item.goodQty}} / 不良{{item.defectQty}}</text><button size="mini" data-id="{{item.id}}" bindtap="approveReport">通过</button><button size="mini" type="warn" data-id="{{item.id}}" bindtap="rejectReport">拒绝</button></view></view>
+    <button bindtap="logout">退出登录</button>
+  </view>
+</view>

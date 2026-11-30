@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: lingerie-erp
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/lingerie_erp?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:change-me}
+server:
+  port: ${PORT:8080}

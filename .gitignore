@@ -1,0 +1,15 @@
+node_modules/
+target/
+dist/
+data/
+backups/
+uploads/
+.env
+.env.*
+!.env.example
+*.zip
+*.jar
+*.log
+*.pem
+*.key
+project.private.config.json

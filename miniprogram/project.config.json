@@ -1,0 +1,10 @@
+{
+  "appid": "wx7c2fde6aa2d73023",
+  "compileType": "miniprogram",
+  "projectname": "lingerie-erp",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": true,
+    "es6": true
+  }
+}
